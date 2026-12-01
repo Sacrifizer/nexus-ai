@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nx-bg: #0b0e14;
+  --nx-panel: #11151f;
+  --nx-elevated: #171c29;
+  --nx-hover: #1e2534;
+  --nx-border: #232b3d;
+  --nx-fg: #e6edf7;
+  --nx-muted: #8b97ab;
+  --nx-accent: #7c6cff;
+  --nx-accent-fg: #ffffff;
+  --nx-danger: #ff5d5d;
+  --nx-success: #39d98a;
+  --nx-warn: #f7b955;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--nx-bg);
+  color: var(--nx-fg);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable='true'],
+.selectable,
+.monaco-editor,
+.xterm {
+  user-select: text;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--nx-accent) 40%, transparent);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--nx-muted) 28%, transparent);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--nx-muted) 50%, transparent);
+  background-clip: content-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--nx-panel) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.nx-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.nx-focus:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--nx-accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hljs {
+  color: var(--nx-fg);
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in {
+  color: #c792ea;
+}
+.hljs-string,
+.hljs-attr {
+  color: #a5e075;
+}
+.hljs-number,
+.hljs-literal {
+  color: #f78c6c;
+}
+.hljs-comment {
+  color: var(--nx-muted);
+  font-style: italic;
+}
+.hljs-title,
+.hljs-function {
+  color: #82aaff;
+}
+.hljs-type,
+.hljs-class {
+  color: #ffcb6b;
+}
+
+katex {
+  font-size: 1.02em;
+}
+
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: transparent !important;
+}
+
+.xterm-viewport {
+  background-color: transparent !important;
+}
+
+.nx-markdown pre {
+  background: color-mix(in srgb, var(--nx-bg) 70%, var(--nx-panel));
+  border: 1px solid var(--nx-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  overflow: auto;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.nx-markdown code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.nx-markdown :not(pre) > code {
+  background: color-mix(in srgb, var(--nx-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nx-accent) 25%, transparent);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+.nx-markdown h1,
+.nx-markdown h2,
+.nx-markdown h3 {
+  font-weight: 600;
+  margin: 14px 0 8px;
+  line-height: 1.3;
+}
+.nx-markdown p {
+  margin: 8px 0;
+  line-height: 1.65;
+}
+.nx-markdown ul,
+.nx-markdown ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+.nx-markdown li {
+  margin: 3px 0;
+}
+.nx-markdown a {
+  color: var(--nx-accent);
+  text-decoration: underline;
+}
+.nx-markdown table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+.nx-markdown th,
+.nx-markdown td {
+  border: 1px solid var(--nx-border);
+  padding: 5px 9px;
+}
+.nx-markdown blockquote {
+  border-left: 3px solid var(--nx-accent);
+  margin: 10px 0;
+  padding-left: 12px;
+  color: var(--nx-muted);
+}
+
+@keyframes nx-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+.nx-caret::after {
+  content: '▍';
+  animation: nx-blink 1s steps(2) infinite;
+  color: var(--nx-accent);
+}
